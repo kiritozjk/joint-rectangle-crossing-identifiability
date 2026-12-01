@@ -1,0 +1,1 @@
+B08: 12376 rectangle laws; 8 maps; s=2,3 all 32+128 patterns, crossing and recovery PASS

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the versioned research note and reproducibility package."
+title: "An exact hierarchy of joint rectangle-count observations for crossing events"
+type: software
+version: "0.1"
+authors:
+  - given-names: Jingkun
+    family-names: Zhang
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0002-5055-2527"
+repository-code: "https://github.com/kiritozjk/joint-rectangle-crossing-identifiability"
+abstract: "For every s, two finite binary fields agree on the full joint count law of any s rectangles but have crossing probabilities one and zero. Exactly s+1 joint rectangle observations distinguish the constructed pair. Four-member 16x13 example and 12376 exact rectangle-law checks. Distinct from P01/C02 individual rectangle and finite-site constraints; no global novelty or empirical claim."

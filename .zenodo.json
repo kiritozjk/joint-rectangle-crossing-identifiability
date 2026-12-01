@@ -1,0 +1,22 @@
+{
+  "title": "An exact hierarchy of joint rectangle-count observations for crossing events",
+  "creators": [
+    {
+      "name": "Zhang, Jingkun",
+      "orcid": "0009-0002-5055-2527",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "<p>For every s, two finite binary fields agree on the full joint count law of any s rectangles but have crossing probabilities one and zero. Exactly s+1 joint rectangle observations distinguish the constructed pair. Four-member 16x13 example and 12376 exact rectangle-law checks. Distinct from P01/C02 individual rectangle and finite-site constraints; no global novelty or empirical claim.</p><p>Jingkun Zhang is the accountable human author. Astra contributed research leads and constructions; ChatGPT independently developed and verified the arguments and prepared the manuscripts. AI collaborators are not scholarly authors.</p><p>Original scholarly text, figures and documentation: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Original code: MIT (LICENSE-MIT.txt). Applies only to the extent of rights held; excludes third-party material. Astra and ChatGPT are credited AI collaborators, not scholarly authors.\n</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "0.1",
+  "language": "eng",
+  "keywords": [
+    "percolation",
+    "spatial forecast",
+    "joint rectangle counts",
+    "partial identification"
+  ]
+}

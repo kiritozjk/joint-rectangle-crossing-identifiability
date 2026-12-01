@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{graphicx}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\begin{document}
+\title{An exact hierarchy of joint rectangle-count observations for crossing events}
+\author{Jingkun Zhang\\{\small Independent Researcher}\\{\small ORCID: 0009-0002-5055-2527}}
+\date{Research note v0.1 --- December 2026}
+\maketitle
+\begin{abstract}
+For every fixed \(s\geq1\) we construct two finite binary-field laws whose joint occupation-count distributions agree for every collection of at most \(s\) fixed rectangles, but whose left-to-right crossing probabilities are one and zero. For the constructed pair, \(s+1\) fixed rectangles are sufficient and necessary to distinguish the laws. The first example consists of four equally weighted maps per law on a \(16\times13\) grid. This extends the observation family of our previous rectangle-count results, which matched individual rectangle laws and finite-site marginals. It is a finite synthetic example, not an empirical forecast assessment.
+\end{abstract}
+\section{Construction}
+Fix \(d=2s+1\) and \(b\in\{0,1\}^d\). Let \(w\) range over all \(2^{d-1}\) even-parity words. Use one horizontal strip of four rows per word on a grid of width \(4d+1\). All cells initially have value zero (rainy); occupied cells indicate dry exposure. Use zero-based coordinates. For strip \(i\) put \(r=4i+1\), set row \(r\) to ones and, for \(j=0,\ldots,d-1\), put \(c=4j+1\) and replace the two rows and columns \(r,r+1\) and \(c,c+1\) by
+\[
+ \begin{pmatrix}u&1-u\\1-u&u\end{pmatrix},\qquad
+ u=\mathbf1\{b_j=w_j\}.
+\]
+Set row \(r-1\), columns \(c,c+1,c+2\), to ones. These are the only additional occupied cells. The last row of every strip is empty. The two finite laws assign equal weight to even and odd \(b\), respectively.
+
+\begin{theorem}
+With open boundaries and four-neighbor adjacency, the even law crosses from left to right with probability one, and the odd law with probability zero. All joint distributions of counts on any \(s\) fixed axis-aligned rectangles agree. For this pair \(s+1\) is the exact minimum number of jointly observed rectangles that distinguish the laws.
+\end{theorem}
+\begin{proof}
+A strip can cross each switch iff \(u=1\): when the upper-left entry is occupied, a path moves from the main row through the upper bypass and returns at \(c+2\); when it is not, column \(c\) has only a lower occupied cell and an upper bypass cell, neither reachable from the main-row entrance at \(c-1\). The lower occupied cells have no alternative route across the switch, and all gaps between bypasses prevent movement above the main row around a switch. Empty separator rows preclude transfers between strips. Thus the strip for word \(w\) crosses iff \(b=w\). Exactly the even words have strips.
+
+A rectangle's horizontal column interval can cut at most two of the aligned switch column pairs (at its two boundaries). For every fully included pair, each included checkerboard row contributes exactly one occupied cell, independent of the bit. All other cells are deterministic. Consequently one rectangle count depends on at most two bits; the union of dependencies of \(s\) rectangles has size at most \(2s=d-1\), even if rectangles overlap. On any proper subset of bits, the two uniform parity laws coincide, so the joint count vector has exactly the same law.
+
+To distinguish the laws, use the all-zero word strip (row \(1\) with lexicographic even-word ordering). For each pair of switch indices \(j,j+1\), \(j=0,2,\ldots,2s-2\), read the main-row rectangle from the right column \(4j+2\) to the left column \(4(j+1)+1\) inclusive. The count is a known constant plus \(b_j-b_{j+1}\), so its change from the zero-word configuration has parity \(b_j+b_{j+1}\). Read the last switch's left column as a singleton. The parity of the sum of these \(s+1\) counts relative to the all-zero configuration is precisely the parity of \(b\). This distinguishes the laws. The preceding impossibility for at most \(s\) rectangles proves minimality.
+\end{proof}
+
+\section{The four-member example}
+For \(s=1,d=3\), the grid has 16 rows and 13 columns. Every realization has 88 occupied cells. There are
+\[
+ \frac{16\cdot17}{2}\frac{13\cdot14}{2}=12376
+\]
+rectangles, and the two equal-weight four-map ensembles match each distribution. On row \(1\), the rectangle with columns 2--5 has count \(3+b_0-b_1\); column 9 alone has count \(1-b_2\). Their sum is even exactly on crossing realizations. Mixtures of the two laws preserve all prescribed joint count laws and attain any crossing probability in \([0,1]\).
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.86\linewidth]{figure.pdf}
+\caption{All eight configurations of the 16-by-13 grid. Dark cells are dry; pale cells are rainy. Even-parity members (top) cross; odd-parity members (bottom) do not. Each member contains 88 dry cells.}
+\end{figure}
+\section{Forecast interpretation and verification}
+Assign rainfall zero to occupied cells and 10 mm to the others, on equal-area cells over a fixed verification period. For each rectangle, count, accumulated rainfall, average rainfall and dry area fraction are affine transforms of one another. Distribution-based CRPS and Brier scores for individual windows (with the same observed outcome) therefore coincide. The crossing probability, an exposure diagnostic, can differ maximally. This does not apply to scores using the full spatial law or to every formulation of neighborhood skill scores.
+
+An additional extension: any collection of \(s'\) rectangle counts and \(k\) singleton sites has matching joint laws whenever \(2s'+k<d\), because each singleton reveals at most one bit. This follows from the same dependence argument. The theorem is finite, with deterministic background and no stationarity, finite-energy or finite-range phase claims.
+
+Independent integer checks enumerate the eight maps and all 12376 rectangle laws and verify crossing and the two-window parity identity. For \(s=2,3\), all 32 and 128 bit patterns respectively verify crossing and recovery. The argument, not enumeration of every higher-order collection, proves the general matching assertion.
+
+\section{Relation to earlier results}
+Parity-conditioned crossing phenomena and local independence/percolation differences are established in the probability literature \cite{bgp}. Local volume fraction and geometry need not identify connectivity \cite{jiao,qt}. Our earlier P01 and C02 notes \cite{p01,c02} match individual rectangular count laws and prescribed finite-order site marginals, with stationary and infinite-phase extensions. The present finite construction instead matches the complete joint law of any prescribed number of arbitrary rectangles and determines the exact first distinguishing number for this pair. It is not a re-publication of the stationary results. No exact equivalent was located in a bounded search, and a global novelty claim is not made.
+
+For an empirical study, predefine two regions, the low-rainfall threshold from training years, accumulation window, grid and adjacency; then assess crossing probability on held-out years with Brier and reliability diagnostics. Alternative adjacency and minimum channel width should be sensitivity checks. A connected meteorological exposure is not itself crop loss. No hindcast analysis has been performed.
+\paragraph{Attribution and scope.} Jingkun Zhang is the accountable human author. Astra contributed research direction, constructions or computational leads; ChatGPT independently developed and checked the arguments and prepared the note. AI collaborators are not scholarly authors. This research note has undergone internal mathematical and computational checks, not external peer review or exhaustive priority certification. Original scholarly material is licensed CC BY 4.0 and original code MIT, to the extent of rights held. No third-party materials are relicensed.
+\begin{thebibliography}{9}
+\bibitem{bgp} I. Benjamini, O. Gurel-Gurevich and R. Peled, On k-wise independent distributions and Boolean functions, arXiv:1201.3261.
+\bibitem{jiao} Y. Jiao, F. H. Stillinger and S. Torquato, Geometrical ambiguity of pair statistics. II. Heterogeneous media, arXiv:1007.1374.
+\bibitem{qt} J. Quintanilla and S. Torquato, Local volume fraction fluctuations in random media, J. Chem. Phys. 106 (1997).
+\bibitem{p01} J. Zhang, Identical multiscale rectangle-count statistics and opposite percolation in stationary random fields, v0.5 (2026), \href{https://doi.org/10.5281/zenodo.24674473}{doi:10.5281/zenodo.24674473}.
+\bibitem{c02} J. Zhang, Identical rectangular count laws and opposite percolation in finite-range dependent random fields, v0.2 (2026), \href{https://doi.org/10.5281/zenodo.24688606}{doi:10.5281/zenodo.24688606}.
+\end{thebibliography}
+\end{document}
