@@ -16,3 +16,11 @@ Exact local manuscript, archive and code verified before upload. The ZIP include
 - CITATION.cff: 852 bytes; SHA256 4733816c1db80a0279fd63b3c8db562de0fa9035817852d03c6e00d7f5ff0db7
 - .zenodo.json: 1441 bytes; SHA256 075fdb17eb06a2b765948556bb58f977ed00e642685b371230054267b7c410c1
 - PRIOR_ART.md: 529 bytes; SHA256 63675cc48b91d165ade2263a1171d1a7c0207df47500b5d278341497905ba276
+
+## Post-release status update (2026-12-03)
+
+The v0.1 GitHub release is published and the Zenodo v0.1 record is open and published:
+- Version DOI: https://doi.org/10.5281/zenodo.24706687
+- Concept DOI: https://doi.org/10.5281/zenodo.24706686
+
+The original “tagged release and DOI pending” sentence above describes the pre-deposit freeze state. It is not the current publication status. The Zenodo outer archive checksum was independently matched to the Zenodo API checksum on 2026-12-03; its nested B08_result_v0.1.zip matches the local frozen archive byte-for-byte. The deposited outer archive contains this ARTIFACTS.md file. The local B08 folder snapshot did not contain a copy of ARTIFACTS.md, so the outer-archive comparison against that folder showed one missing local copy, not a deposit mismatch.
